@@ -11,7 +11,7 @@ a{color:var(--gold)}
 .bar .in{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .brand{font-size:16px;font-weight:700;color:var(--head);letter-spacing:.03em}
 .tabs{display:flex;border:1px solid var(--gold-dk);border-radius:4px;overflow:hidden}
-.tabs a{color:var(--muted);text-decoration:none;padding:4px 16px;font-size:13.5px;font-weight:700}
+.tabs a{color:var(--muted);text-decoration:none;padding:4px 16px;font-size:13.5px;font-weight:700;white-space:nowrap}
 .tabs a+a{border-left:1px solid var(--gold-dk)}
 .tabs a.on{background:var(--gold);color:#1A1812}
 .tabs a:not(.on):hover{color:var(--head);background:rgba(226,199,126,.12)}
@@ -36,7 +36,7 @@ kbd{font:700 11.5px Consolas,monospace;border:1px solid #7B8A7B;border-bottom-wi
 .copy{flex:none;font:700 12px "Meiryo",sans-serif;color:#1A1812;background:var(--gold);border:0;border-radius:3px;padding:2px 10px;cursor:pointer}
 .copy:hover{background:#FFE7A6}
 .copy.done{background:#8FBF8A}
-@media (max-width:640px){#q{margin-left:0;width:100%}}
+@media (max-width:640px){#q{margin-left:0;width:100%}.tabs a{padding:4px 9px;font-size:13px}}
 
 main{max-width:1280px;margin:0 auto;padding:0 20px 60px}
 h2{font-size:21px;color:var(--head);margin:34px 0 4px;display:flex;align-items:baseline;gap:10px;letter-spacing:.03em}
@@ -68,7 +68,7 @@ td:first-child{font-family:Consolas,monospace;white-space:nowrap;color:var(--hea
 .hide{display:none}
 @media (max-width:1000px){.families{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.families{grid-template-columns:1fr}td:first-child{white-space:normal}}
-</style></head><body><header class="bar"><div class="in"><span class="brand">シスター・ノビシエイト</span><nav class="tabs"><a href="tree.html">ツリー</a><a href="index.html" class=on>一覧</a><a href="info.html">基本情報</a><a href="grudge.html">疫病の印</a></nav><nav class="jumps"><a href="#faith">信仰の行い</a><a href="#keystone">キーストーン</a><a href="#passive">パッシブ</a><a href="#gloss">用語</a></nav><input id="q" type="search" placeholder="絞り込み（日本語・英語）"><button id="lang" class="langbtn"></button></div></header><p class="def"><b>聖別とは</b> 1 秒ごとに敵の現在体力の 2.5%（上限 200）を削る継続ダメージ。1 スタックで 1 秒続き、重ねると長くなる（最大 20）。炎上として扱われる。</p><main><section id="faith"><h2>信仰の行い<small>6 件（＋強化）</small></h2><p class="intro">信仰を払って使う技。6 種から選ぶ。各カードの下に、その技の強化を並べた。</p><div class="families n6"><div class="family"><article class="card root" id="t-a361f73f-065c-4aff-a174-588f19b9bc12" data-key="純潔のイコン icon of purity 足元に純潔のイコンを置く。イコンが直接見える位置にいる自分と味方全員は、1.2 秒ごとにタフネスを 10 回復する。最大値を超えて回復した分は、最大タフネスの上に +100 まで上乗せされる。 30 秒でイコンは消える。置けるのは 1 つだけで、新しく置くと前のものは消える。 消費: 信仰 100。 設置は能力ボタンを押し続けるとブロックでキャンセルできる。 視線が通る味方のタフネスが 100% 未満なら、1.2 秒ごとに固定 10 回復し、鼓舞のオーラ、分かち合う恵み、毒ガスなどの妨害で量が変わる。 100% 以上なら 1.2 秒ごとにボーナスタフネス 10 が付き、上限は 100。 ボーナスタフネスは 1.4 秒続き 1.4 秒ごとに 10 ずつ減り、ベテランやゼロットの同種の効果と加算で重なる。 他のノビシエイトの同タレントのボーナスタフネスとは重ならない。 icon of purity
+</style></head><body><header class="bar"><div class="in"><span class="brand">シスター・ノビシエイト</span><nav class="tabs"><a href="tree.html">ツリー</a><a href="index.html" class=on>一覧</a><a href="info.html">基本情報</a><a href="grudge.html">疫病の印</a><a href="defense.html">被ダメ軽減</a></nav><nav class="jumps"><a href="#faith">信仰の行い</a><a href="#keystone">キーストーン</a><a href="#passive">パッシブ</a><a href="#gloss">用語</a></nav><input id="q" type="search" placeholder="絞り込み（日本語・英語）"><button id="lang" class="langbtn"></button></div></header><p class="def"><b>聖別とは</b> 1 秒ごとに敵の現在体力の 2.5%（上限 200）を削る継続ダメージ。1 スタックで 1 秒続き、重ねると長くなる（最大 20）。炎上として扱われる。</p><main><section id="faith"><h2>信仰の行い<small>6 件（＋強化）</small></h2><p class="intro">信仰を払って使う技。6 種から選ぶ。各カードの下に、その技の強化を並べた。</p><div class="families n6"><div class="family"><article class="card root" id="t-a361f73f-065c-4aff-a174-588f19b9bc12" data-key="純潔のイコン icon of purity 足元に純潔のイコンを置く。イコンが直接見える位置にいる自分と味方全員は、1.2 秒ごとにタフネスを 10 回復する。最大値を超えて回復した分は、最大タフネスの上に +100 まで上乗せされる。 30 秒でイコンは消える。置けるのは 1 つだけで、新しく置くと前のものは消える。 消費: 信仰 100。 設置は能力ボタンを押し続けるとブロックでキャンセルできる。 視線が通る味方のタフネスが 100% 未満なら、1.2 秒ごとに固定 10 回復し、鼓舞のオーラ、分かち合う恵み、毒ガスなどの妨害で量が変わる。 100% 以上なら 1.2 秒ごとにボーナスタフネス 10 が付き、上限は 100。 ボーナスタフネスは 1.4 秒続き 1.4 秒ごとに 10 ずつ減り、ベテランやゼロットの同種の効果と加算で重なる。 他のノビシエイトの同タレントのボーナスタフネスとは重ならない。 icon of purity
 
 place an icon of purity where you stand. you and all allies within direct line of sight of the icon replenish 10 toughness every 1.2 seconds. any excess toughness replenished by the icon is added on top of your maximum toughness instead, up to +100.
 
