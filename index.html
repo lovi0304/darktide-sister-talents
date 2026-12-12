@@ -22,6 +22,18 @@ a{color:var(--gold)}
 #q::placeholder{color:#6E7A72}
 #q:focus{outline:none;border-color:var(--gold-2)}
 b{color:var(--gold);font-weight:700}
+.src{max-width:1280px;margin:30px auto 0;padding:0 20px 40px;font-size:var(--fs-note);color:var(--muted)}
+.more{margin-top:8px;font-size:var(--fs-note)}
+.more summary{cursor:pointer;color:var(--gold-2);font-weight:700;font-size:12.5px}
+.more ul,.tm ul{margin:4px 0 0;padding-left:1.2em;color:#CFCABD}
+.more li,.tm li{margin:2px 0;line-height:1.6}
+.langbtn{font:700 13px "Meiryo",sans-serif;color:#1A1812;background:var(--gold);border:0;border-radius:14px;padding:5px 14px;cursor:pointer}
+.langbtn:hover{background:#FFE7A6}
+body:not(.en) .le,body.en .lj{display:none}
+kbd{font:700 11.5px Consolas,monospace;border:1px solid #7B8A7B;border-bottom-width:2px;border-radius:3px;padding:0 4px;color:var(--head)}
+.copy{flex:none;font:700 12px "Meiryo",sans-serif;color:#1A1812;background:var(--gold);border:0;border-radius:3px;padding:2px 10px;cursor:pointer}
+.copy:hover{background:#FFE7A6}
+.copy.done{background:#8FBF8A}
 @media (max-width:640px){#q{margin-left:0;width:100%}}
 
 main{max-width:860px;margin:0 auto;padding:24px 20px 40px}
@@ -32,7 +44,15 @@ h1{font-size:22px;color:var(--head);margin:10px 0 4px;letter-spacing:.03em}
 .pages a:hover{border-color:var(--gold-2);background:var(--panel-2)}
 .pages h2{margin:0 0 4px;font-size:var(--fs-name-big);color:var(--gold)}
 .pages p{margin:0;color:var(--text);font-size:var(--fs-body)}
-</style></head><body><header class="bar"><div class="in"><span class="brand">シスター・ノビシエイト</span><nav class="jumps"></nav></div></header><main><h1>シスター・ノビシエイトの調べもの</h1><p class="lead">Warhammer 40,000: Darktide の新しいクラス、シスター・ノビシエイトまわりを、ゲームのデータや攻略情報から調べてまとめたページ。</p><nav class="pages"><a href="info.html"><h2>基本情報</h2><p>シスター・ノビシエイトの基本の数値と仕組み。Steam のコミュニティガイドをまとめ直したもの</p></a><a href="defense.html"><h2>被ダメ軽減</h2><p>ダメージ耐性・タフネスダメージ軽減・体力側の軽減の重なり方と、軽減率の計算機</p></a><a href="flamer.html"><h2>ハンドフレイマー</h2><p>腰撃ち・構え撃ち・特殊攻撃と、祝福（貫通した炎・連射しろ・過圧）の組み合わせごとの 1 マガジンのダメージ</p></a><a href="grudge.html"><h2>疫病の印</h2><p>ハボックの疫病の印（敵へのバフ）の効果と、付く確率</p></a></nav></main><script>
+</style></head><body><header class="bar"><div class="in"><span class="brand">シスター・ノビシエイト</span><nav class="jumps"></nav></div></header><main><h1>シスター・ノビシエイトの調べもの</h1><p class="lead">Warhammer 40,000: Darktide の新しいクラス、シスター・ノビシエイトまわりを、ゲームのデータや攻略情報から調べてまとめたページ。</p><nav class="pages"><a href="tree.html"><h2>タレントツリー</h2><p>ゲームと同じ形のタレントツリー。アイコンに触れると和訳と詳しい仕組みが出る。原文への切り替えとコピーもできる</p></a><a href="talents.html"><h2>タレント一覧</h2><p>全タレントの和訳と詳しい仕組みを、信仰の行い・キーストーン・パッシブに分けて並べた一覧</p></a><a href="info.html"><h2>基本情報</h2><p>シスター・ノビシエイトの基本の数値と仕組み。Steam のコミュニティガイドをまとめ直したもの</p></a><a href="defense.html"><h2>被ダメ軽減</h2><p>ダメージ耐性・タフネスダメージ軽減・体力側の軽減の重なり方と、軽減率の計算機</p></a><a href="flamer.html"><h2>ハンドフレイマー</h2><p>腰撃ち・構え撃ち・特殊攻撃と、祝福（貫通した炎・連射しろ・過圧）の組み合わせごとの 1 マガジンのダメージ</p></a><a href="grudge.html"><h2>疫病の印</h2><p>ハボックの疫病の印（敵へのバフ）の効果と、付く確率</p></a></nav></main><script>
+function copyText(s,btn){const done=()=>{const o=btn.textContent;btn.textContent='コピー済み';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1200)};
+ if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(s).then(done,()=>fb())}else fb();
+ function fb(){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}}
+// 和訳と原文の切り替え（タレントのページだけにボタンがある）
+const langBtn=document.getElementById('lang'), isEn=()=>document.body.classList.contains('en');
+function setLang(e){document.body.classList.toggle('en',e);langBtn.textContent=e?'和訳を表示':'原文を表示';try{localStorage.setItem('sn-lang',e?'en':'ja')}catch(_){};window.onLang&&onLang();}
+if(langBtn){langBtn.addEventListener('click',e=>{e.stopPropagation();setLang(!isEn())});
+ let _l='ja';try{_l=localStorage.getItem('sn-lang')||'ja'}catch(_){};setLang(_l==='en');}
 // 絞り込みの語はページをまたいで引き継ぐ。目次には絞り込みの欄が無い
 const qi=document.getElementById('q');
 if(qi){try{qi.value=sessionStorage.getItem('sn-q')||''}catch(_){}
